@@ -25,7 +25,7 @@ export default function Footer() {
           {/* Left: Branding */}
           <div className="md:col-span-5 lg:col-span-4">
             <div className="flex items-center gap-3 mb-6">
-              <a href="/about" aria-label="About Para.Go">
+              <a href="/#origins" aria-label="About Para.Go">
                 <img src="/parago-icon.png" alt="Para.Go Logo" className="h-8 w-auto" />
               </a>
             </div>
