@@ -1,4 +1,4 @@
-import { Cpu, MapPin, Tablet, X } from 'lucide-react'
+import { Cpu, MapPin, Tablet } from 'lucide-react'
 import FadeUp from './FadeUp'
 import { useState, useEffect } from 'react'
 import PhoneModel3D from './PhoneModel3D'
@@ -11,7 +11,7 @@ export default function Features() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
   const [modalType, setModalType] = useState<'phone' | 'tablet' | 'image' | null>(null)
   const [isRendered, setIsRendered] = useState(false)
-  const [isTransitioning, setIsTransitioning] = useState(false)
+  const [, setIsTransitioning] = useState(false)
 
   const openModal = (type: 'phone' | 'tablet' | 'image', imagePath?: string) => {
     if (imagePath) {

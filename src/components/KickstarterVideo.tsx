@@ -114,7 +114,7 @@ export default function KickstarterVideo() {
     }
 
     const handleProgress = () => {
-      if (video.buffered && video.buffered.length > 0 && video.duration) {
+      if (video.buffered.length > 0 && video.duration) {
         let activeBufferIndex = 0
         const curTime = video.currentTime
         for (let i = 0; i < video.buffered.length; i++) {
@@ -252,7 +252,7 @@ export default function KickstarterVideo() {
                 playsInline
                 loop
                 muted
-                preload="auto"
+                preload="none"
               />
 
               {/* Clickable overlay for play/pause (covers the video area ABOVE the controls) */}

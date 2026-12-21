@@ -20,13 +20,6 @@ export default function Awards() {
     }
   ]
 
-  const sdgs = [
-    { num: 3, label: 'Good Health', color: '#4C9F38' },
-    { num: 9, label: 'Industry & Innovation', color: '#FD6925' },
-    { num: 11, label: 'Sustainable Cities', color: '#FD9D24' },
-    { num: 13, label: 'Climate Action', color: '#3F7E44' }
-  ]
-
   return (
     <section id="awards" className="py-24  transition-colors duration-1000">
       <div className="max-w-[1200px] mx-auto px-4 lg:px-6 relative z-10">
@@ -49,17 +42,17 @@ export default function Awards() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           <FadeUp delay={150}>
             <div className="rounded-xl overflow-hidden shadow-lg border border-[var(--color-border)] h-64 md:h-80">
-              <img src="/cs1.jpg" alt="Cebu SolutionsFest 2026 Event" className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+              <img loading="lazy" decoding="async" src="/cs1.jpg" alt="Para.Go team demonstrating the jeepney module at Cebu SolutionsFest 2026" className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
             </div>
           </FadeUp>
           <FadeUp delay={300}>
             <div className="rounded-xl overflow-hidden shadow-lg border border-[var(--color-border)] h-64 md:h-80">
-              <img src="/cs2.jpg" alt="Cebu SolutionsFest 2026 Event" className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+              <img loading="lazy" decoding="async" src="/cs2.jpg" alt="Para.Go team with the Cebu SolutionsFest 2026 Open Track award" className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
             </div>
           </FadeUp>
           <FadeUp delay={450}>
             <div className="rounded-xl overflow-hidden shadow-lg border border-[var(--color-border)] h-64 md:h-80">
-              <img src="/cs3.jpg" alt="Cebu SolutionsFest 2026 Event" className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+              <img loading="lazy" decoding="async" src="/cs3.jpg" alt="Para.Go team with the passenger app, card reader and LED passenger counter" className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
             </div>
           </FadeUp>
         </div>

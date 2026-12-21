@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import * as THREE from 'three'
+import { createRenderer, useModelViewport } from './useModelViewport'
 
 interface TabletModel3DProps {
   textureUrl: string
@@ -23,36 +24,31 @@ function createRoundedRectShape(w: number, h: number, r: number): THREE.Shape {
 }
 
 export default function TabletModel3D({ textureUrl }: TabletModel3DProps) {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const { containerRef, canvasRef, active, failed, fail } = useModelViewport()
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !canvasRef.current || !containerRef.current) return
+    if (!active || !canvasRef.current || !containerRef.current) return
 
     const container = containerRef.current
     const canvas = canvasRef.current
 
     // Canvas is oversized (extends beyond container) to prevent clipping on rotation
-    let width = canvas.clientWidth
-    let height = canvas.clientHeight
+    const initialWidth = canvas.clientWidth
+    const initialHeight = canvas.clientHeight
 
     // Scene
     const scene = new THREE.Scene()
 
     // Camera
-    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100)
+    const camera = new THREE.PerspectiveCamera(40, initialWidth / initialHeight, 0.1, 100)
     camera.position.set(0, 0, 5)
 
     // Renderer
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: true,
-      alpha: true,
-      powerPreference: 'high-performance'
-    })
-    renderer.setSize(width, height)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    const renderer = createRenderer(canvas)
+    if (!renderer) return fail()
+    setIsLoading(true)
+    renderer.setSize(initialWidth, initialHeight)
 
     // Group
     const tabletGroup = new THREE.Group()
@@ -66,8 +62,11 @@ export default function TabletModel3D({ textureUrl }: TabletModel3DProps) {
 
     // Texture
     const textureLoader = new THREE.TextureLoader()
+    let disposed = false
     const screenTexture = textureLoader.load(textureUrl, () => {
-      setIsLoading(false)
+      if (!disposed) setIsLoading(false)
+    }, undefined, () => {
+      if (!disposed) fail()
     })
     screenTexture.colorSpace = THREE.SRGBColorSpace
 
@@ -286,6 +285,7 @@ export default function TabletModel3D({ textureUrl }: TabletModel3DProps) {
       window.removeEventListener('touchmove', handleTouchMove)
       window.removeEventListener('touchend', handleTouchEnd)
 
+      disposed = true
       bodyGeom.dispose()
       screenGeom.dispose()
       camGeom.dispose()
@@ -294,8 +294,9 @@ export default function TabletModel3D({ textureUrl }: TabletModel3DProps) {
       camMat.dispose()
       screenTexture.dispose()
       renderer.dispose()
+      renderer.forceContextLoss()
     }
-  }, [textureUrl])
+  }, [active, fail, textureUrl])
 
   return (
     <div
@@ -304,12 +305,13 @@ export default function TabletModel3D({ textureUrl }: TabletModel3DProps) {
       style={{ overflow: 'visible' }}
     >
       {/* Canvas extends beyond container to prevent clipping on rotation */}
-      <canvas
+      {active && <canvas
         ref={canvasRef}
         className="absolute block"
         style={{ inset: '-100px', width: 'calc(100% + 200px)', height: 'calc(100% + 200px)' }}
-      />
-      {isLoading && (
+      />}
+      {failed && <img src={textureUrl} alt="Driver dashboard" className="w-full h-full object-contain" />}
+      {active && isLoading && (
         <div className="absolute inset-0 bg-[#0f081b] flex items-center justify-center rounded-2xl border-[6px] border-[var(--color-surface)]">
           <div className="flex flex-col items-center gap-2">
             <span className="w-6 h-6 border-2 border-[var(--color-gold)] border-t-transparent rounded-full animate-spin"></span>

@@ -123,10 +123,6 @@ export default function Header() {
     sessionStorage.setItem('bannerDismissed', 'true')
   }
 
-  const closeMobileMenu = () => {
-    setIsMobileMenuOpen(false)
-  }
-
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     const element = document.getElementById(id)
     if (element) {

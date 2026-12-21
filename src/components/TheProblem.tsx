@@ -1,4 +1,4 @@
-import { Clock, Users, Coins, TrendingDown, MapPinOff, FileX } from 'lucide-react'
+import { Clock, Users, Coins, TrendingDown } from 'lucide-react'
 import FadeUp from './FadeUp'
 
 export default function TheProblem() {

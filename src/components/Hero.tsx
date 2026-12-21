@@ -5,11 +5,12 @@ import PhoneModel3D from './PhoneModel3D'
 export default function Hero() {
   useEffect(() => {
     const L = (window as any).L
-    if (!L) return
+    if (!L?.maplibreGL || !(window as any).maplibregl) return
 
     let mapInstance: any = null
     let animationFrameId: number
     let destroyed = false
+    const mobile = window.matchMedia('(pointer: coarse), (max-width: 767px)').matches
 
     const mapContainer = document.getElementById('hero-map')
     if (!mapContainer || mapContainer.hasAttribute('data-map-initialized')) return
@@ -34,9 +35,23 @@ export default function Hero() {
       keyboard: false
     }).setView(centers[1].coords, 14) // Center at Fuente Osmeña
 
-    const glLayer = L.maplibreGL({
-      style: 'https://tiles.openfreemap.org/styles/dark'
-    }).addTo(mapInstance)
+    let glLayer
+    try {
+      glLayer = L.maplibreGL({
+        style: 'https://tiles.openfreemap.org/styles/dark',
+        ...(mobile && { pixelRatio: Math.min(devicePixelRatio, 1.5) }),
+      }).addTo(mapInstance)
+    } catch {
+      // WebGL can be unavailable even when the map plugin loaded successfully.
+      try {
+        mapInstance.remove()
+      } catch {
+        // Leaflet's plugin may try to remove a map it never created.
+        mapContainer.replaceChildren()
+      }
+      mapContainer.removeAttribute('data-map-initialized')
+      return
+    }
 
     // Suppress missing sprite warnings (e.g. "wood-pattern") by providing
     // a transparent 1x1 placeholder — these patterns are invisible under
@@ -54,28 +69,37 @@ export default function Hero() {
     const radiusLat = 0.005 // Latitude pan amplitude
     const radiusLng = 0.010 // Longitude pan amplitude
 
-    const panLoop = () => {
+    let lastFrame = 0
+    const panLoop = (now: number) => {
       if (destroyed || !mapInstance) return
-      angle += 0.003 // Fluid cinematic pan speed
+      animationFrameId = requestAnimationFrame(panLoop)
+      const elapsed = now - lastFrame
+      if (mobile && elapsed < 32) return
+      lastFrame = now
+      angle += Math.min(elapsed, 50) * 0.00018
       const lat = centerLat + Math.sin(angle) * radiusLat
       const lng = centerLng + Math.cos(angle * 0.5) * radiusLng // Lissajous figure-8 pattern
       mapInstance.setView([lat, lng], 14, { animate: false })
-      animationFrameId = requestAnimationFrame(panLoop)
     }
 
-    // Start continuous panning loop
-    panLoop()
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(animationFrameId)
+      if (entry.isIntersecting && !destroyed) {
+        lastFrame = performance.now()
+        animationFrameId = requestAnimationFrame(panLoop)
+      }
+    })
+    observer.observe(mapContainer)
 
     return () => {
       destroyed = true
+      observer.disconnect()
       if (animationFrameId) cancelAnimationFrame(animationFrameId)
       if (mapInstance) {
         mapInstance.remove()
       }
-      if (mapContainer) {
-        mapContainer.removeAttribute('data-map-initialized')
-        mapContainer.innerHTML = ''
-      }
+      mapContainer.removeAttribute('data-map-initialized')
+      mapContainer.innerHTML = ''
     }
   }, [])
 
