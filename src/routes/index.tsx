@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { pageHead } from '../seo'
+import { homeHead } from '../seo'
 import { useEffect, useState } from 'react'
 
 // Components
@@ -20,7 +20,7 @@ import Contact from '../components/Contact'
 import KickstarterVideo from '../components/KickstarterVideo'
 
 export const Route = createFileRoute('/')({
-  head: () => pageHead('/'),
+  head: homeHead,
   component: LandingPage,
 })
 
@@ -83,6 +83,17 @@ function LandingPage() {
         if (el) observer.unobserve(el)
       })
     }
+  }, [])
+
+  // On a direct link, web fonts can shift the story after the initial anchor scroll.
+  useEffect(() => {
+    if (window.location.hash !== '#origins') return
+    const story = document.getElementById('origins')
+    void document.fonts.ready.then(() => {
+      if (window.location.hash === '#origins' && story?.isConnected) {
+        story.scrollIntoView()
+      }
+    })
   }, [])
 
   // Viewport scroll-reveal triggers

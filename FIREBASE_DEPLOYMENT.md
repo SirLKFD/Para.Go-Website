@@ -11,7 +11,7 @@ Since this is a TanStack Start application powered by **Vinxi** and **Nitro**, y
 
 ## Option A: Static Site Generation (SSG) deployment (Recommended)
 
-This method prerenders all routes (like `/` and `/about`) at build time, outputting static files to `.output/public` which are then served from Firebase's CDN.
+Vite prerenders the homepage into `dist/client`, which Firebase Hosting serves through its CDN.
 
 ### Step 1: Enable Prerendering in `vite.config.ts`
 Open `vite.config.ts` and add the `prerender` property inside the `tanstackStart` plugin config:
@@ -62,13 +62,13 @@ During the setup wizard:
 1. Select **"Use an existing project"** or **"Create a new project"** (e.g. choose your `parago` Firebase project).
 2. For **"What do you want to use as your public directory?"**, type:
    ```text
-   .output/public
+   dist/client
    ```
 3. For **"Configure as a single-page app (rewrite all urls to /index.html)?"**, choose:
    ```text
    No
    ```
-   *(We select "No" because prerendering already creates individual static `.html` routes like `/about.html` for clean `/about` paths, which is best for SEO).*
+   Keep the redirects and custom 404 page configured in `firebase.json`.
 4. For **"Set up automatic builds and deploys with GitHub?"**, choose **Yes** or **No** depending on your workflow.
 
 ### Step 5: Build and Deploy
@@ -112,5 +112,5 @@ Ensure your local project repository is committed and pushed to a remote GitHub 
 ## Verification
 After deploying:
 * Verify the live URL to ensure all styles, images, and routes load correctly.
-* Navigate to the homepage `/` and about page `/about` to ensure browser navigation is fully functional.
+* Verify the homepage loads and the old `/about` and `/about.html` addresses redirect permanently to `/#origins`.
 * Check that your SEO tags are correctly rendered in the source HTML using `Ctrl+U` in your browser.
