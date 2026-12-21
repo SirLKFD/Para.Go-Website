@@ -1,5 +1,24 @@
-import { Mail, MapPin, Send } from 'lucide-react'
+import { createLucideIcon, Mail, MapPin } from 'lucide-react'
 import FacebookIcon from './FacebookIcon'
+
+// Preserve the original paper plane from lucide-react 1.61.0.
+/* @license ISC
+ * Copyright (c) 2026 Lucide Icons and Contributors
+ * Permission to use, copy, modify, and/or distribute this software for any
+ * purpose with or without fee is hereby granted, provided that the above
+ * copyright notice and this permission notice appear in all copies.
+ */
+const Send = createLucideIcon({
+  name: 'send',
+  size: 24,
+  node: [
+    ['path', {
+      d: 'M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z',
+      key: '1ffxy3',
+    }],
+    ['path', { d: 'm21.854 2.147-10.94 10.939', key: '12cjpa' }],
+  ],
+})
 
 const CONTACT_EMAIL = 'lordkentdinampo@gmail.com'
 

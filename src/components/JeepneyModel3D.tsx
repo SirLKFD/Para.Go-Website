@@ -1,20 +1,19 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import * as THREE from 'three'
-import { STLLoader } from 'three/addons/loaders/STLLoader.js'
+import { createRenderer, loadStl, useModelViewport } from './useModelViewport'
 
 export default function JeepneyModel3D() {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const { containerRef, canvasRef, active, failed, fail } = useModelViewport()
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !canvasRef.current || !containerRef.current) return
+    if (!active || !canvasRef.current || !containerRef.current) return
 
     const container = containerRef.current
     const canvas = canvasRef.current
 
-    let width = canvas.clientWidth
-    let height = canvas.clientHeight
+    const width = canvas.clientWidth
+    const height = canvas.clientHeight
 
     // Scene
     const scene = new THREE.Scene()
@@ -24,14 +23,10 @@ export default function JeepneyModel3D() {
     camera.position.set(0, 0, 8)
 
     // Renderer
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: true,
-      alpha: true,
-      powerPreference: 'high-performance'
-    })
+    const renderer = createRenderer(canvas)
+    if (!renderer) return fail()
+    setIsLoading(true)
     renderer.setSize(width, height)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 
     // Lighting
     const ambientLight = new THREE.AmbientLight(0xffffff, 1.8)
@@ -53,10 +48,8 @@ export default function JeepneyModel3D() {
     let loadedMat: THREE.MeshStandardMaterial | null = null
 
     // Load STL Model
-    const loader = new STLLoader()
-    loader.load('/Jeepney_Model.stl?v=2', (geometry) => {
+    const cancelLoad = loadStl('/Jeepney_Model.stl?v=2', (geometry) => {
       geometry.center()
-      geometry.computeVertexNormals()
 
       // Calculate Bounding Box to scale the geometry into our target scene size
       geometry.computeBoundingBox()
@@ -83,10 +76,7 @@ export default function JeepneyModel3D() {
       loadedGeom = geometry
       loadedMat = material
       setIsLoading(false)
-    }, undefined, (err) => {
-      console.error('Failed to load Jeepney STL:', err)
-      setIsLoading(false)
-    })
+    }, fail)
 
     // Drag Interaction variables
     let isDragging = false
@@ -193,6 +183,7 @@ export default function JeepneyModel3D() {
 
     // Cleanup resources
     return () => {
+      cancelLoad()
       cancelAnimationFrame(animationFrameId)
       resizeObserver.disconnect()
       window.removeEventListener('resize', handleResize)
@@ -208,8 +199,9 @@ export default function JeepneyModel3D() {
         loadedMat?.dispose()
       }
       renderer.dispose()
+      renderer.forceContextLoss()
     }
-  }, [])
+  }, [active, fail])
 
   return (
     <div
@@ -217,8 +209,9 @@ export default function JeepneyModel3D() {
       className="relative w-full h-[240px] sm:h-[360px] md:h-[480px] cursor-grab active:cursor-grabbing select-none"
       style={{ overflow: 'visible' }}
     >
-      <canvas ref={canvasRef} className="absolute block inset-0 w-full h-full" />
-      {isLoading && (
+      {active && <canvas ref={canvasRef} className="absolute block inset-0 w-full h-full" />}
+      {failed && <img src="/withdriver.jpg" alt="Para.Go jeepney testing" className="w-full h-full object-contain" />}
+      {active && isLoading && (
         <div className="absolute inset-0 bg-[#0f081b]/90 flex items-center justify-center">
           <div className="flex flex-col items-center gap-2">
             <span className="w-8 h-8 border-2 border-[var(--color-gold)] border-t-transparent rounded-full animate-spin"></span>

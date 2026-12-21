@@ -1,5 +1,5 @@
 import FadeUp from './FadeUp'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import InteractiveModal from './InteractiveModal'
 
 export default function Origins() {
@@ -91,6 +91,8 @@ export default function Origins() {
                   >
                     {photo.img && (
                       <img 
+                        loading="lazy"
+                        decoding="async"
                         src={photo.img} 
                         alt={photo.label} 
                         className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" 

@@ -25,7 +25,9 @@ export default function Footer() {
           {/* Left: Branding */}
           <div className="md:col-span-5 lg:col-span-4">
             <div className="flex items-center gap-3 mb-6">
-              <img src="/parago-icon.png" alt="Para.Go Logo" className="h-8 w-auto" />
+              <a href="/about" aria-label="About Para.Go">
+                <img src="/parago-icon.png" alt="Para.Go Logo" className="h-8 w-auto" />
+              </a>
             </div>
             <h4 className="font-display font-bold text-xl text-[var(--color-text)] mb-2 uppercase tracking-wide">
               Commute Cebu. Smarter.

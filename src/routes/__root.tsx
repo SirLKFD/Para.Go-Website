@@ -18,45 +18,7 @@ export const Route = createRootRoute({
         name: 'viewport',
         content: 'width=device-width, initial-scale=1',
       },
-      {
-        title: 'Para.Go: Cebu\'s Smart Jeepney',
-      },
-      {
-        name: 'description',
-        content: 'Cebu\'s smart modern jeepney transit service. Live seat monitoring, automated comfort, and NFC tap boarding cards by CIT-U graduates.',
-      },
-      {
-        name: 'keywords',
-        content: 'Para.Go, parago, para go, para-go, smart jeepney, modern jeepney, Cebu transit, public transport Cebu, CIT-University, CIT-U jeepney, modern transit, Cebu jeepney tracking, jeepney app',
-      },
-      {
-        property: 'og:type',
-        content: 'website',
-      },
-      {
-        property: 'og:site_name',
-        content: 'Para.Go',
-      },
-      {
-        property: 'og:image',
-        content: 'https://parago.top/og-image.png',
-      },
-      {
-        property: 'og:image:width',
-        content: '1200',
-      },
-      {
-        property: 'og:image:height',
-        content: '630',
-      },
-      {
-        property: 'og:image:type',
-        content: 'image/png',
-      },
-      {
-        name: 'twitter:card',
-        content: 'summary_large_image',
-      },
+      { title: 'Para.Go' },
     ],
     links: [
       {
@@ -87,12 +49,6 @@ export const Route = createRootRoute({
       {
         rel: 'icon',
         href: '/favicon.ico',
-      },
-      {
-        rel: 'icon',
-        type: 'image/png',
-        sizes: '32x32',
-        href: '/logo192.png',
       },
       {
         rel: 'icon',
@@ -170,31 +126,6 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
         <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
         <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet/leaflet-maplibre-gl.js"></script>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebApplication",
-              "name": "Para.Go",
-              "alternateName": [
-                "Parago",
-                "Para Go",
-                "Para-Go",
-                "Cebu Smart Jeepney",
-                "Smart Jeepney"
-              ],
-              "url": "https://parago.top",
-              "description": "Cebu's smart modern jeepney transit service. Live seat monitoring, automated comfort, and NFC tap boarding cards by CIT-U graduates.",
-              "applicationCategory": "TravelApplication",
-              "operatingSystem": "Android, iOS, Web",
-              "creator": {
-                "@type": "Organization",
-                "name": "Para.Go Team"
-              }
-            })
-          }}
-        />
       </head>
       <body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[#fcd116] selection:text-[#0c0714]">
         <Header />
@@ -220,6 +151,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 function NotFoundComponent() {
   return (
     <div className="min-h-screen bg-[#0c0714] text-white flex flex-col items-center justify-center p-6 text-center select-none relative overflow-hidden">
+      <meta name="robots" content="noindex" />
       {/* Background ambient light */}
       <div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[var(--color-surface)] rounded-full blur-[120px] opacity-40 z-0 pointer-events-none"></div>
 

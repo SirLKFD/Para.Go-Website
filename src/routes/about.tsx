@@ -1,30 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { pageHead } from '../seo'
 import { ChevronRight } from 'lucide-react'
 import FacebookIcon from '../components/FacebookIcon'
 
 export const Route = createFileRoute('/about')({
-  head: () => ({
-    meta: [
-      { title: 'About Para.Go - Tech-Driven Public Transit Modernization in Cebu' },
-      { name: 'description', content: 'Learn about Para.Go\'s roots at Cebu Institute of Technology - University. Discover our story, transit modernization research, and active public service initiatives for Cebuanos.' },
-      { name: 'keywords', content: 'About Para.Go, parago, para go, parago about, CIT-University engineering, Cebu jeepney research, transit modernization team, smart transportation story, parago history' },
-      { property: 'og:title', content: 'About Para.Go - CIT-U Roots & Transit Mission' },
-      { property: 'og:description', content: 'Designed and developed by CIT-University engineering graduates. Bringing live tracking, comfort automation, and seamless cashless boarding to Cebuano public vehicles.' },
-      { property: 'og:image', content: 'https://parago.top/og-image.png' },
-      { property: 'og:image:width', content: '1200' },
-      { property: 'og:image:height', content: '630' },
-      { property: 'og:image:type', content: 'image/png' },
-      { property: 'og:image:alt', content: 'About Para.Go - CIT-U Roots & Transit Mission' },
-      { property: 'og:url', content: 'https://parago.top/about' },
-      { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: 'About Para.Go - CIT-U Roots & Transit Mission' },
-      { name: 'twitter:description', content: 'Designed and developed by CIT-University engineering graduates.' },
-      { name: 'twitter:image', content: 'https://parago.top/og-image.png' },
-    ],
-    links: [
-      { rel: 'canonical', href: 'https://parago.top/about' },
-    ],
-  }),
+  head: () => pageHead('/about'),
   component: AboutPage,
 })
 
@@ -46,16 +26,16 @@ function AboutPage() {
               Para.Go is a smart commuter information and passenger monitoring system designed to bring modern convenience, safety, and operational intelligence to public transit vehicles in Cebu.
             </p>
 
-            <h3 className="text-xl font-bold uppercase tracking-wider text-[#fcd116] m-0">
+            <h2 className="text-xl font-bold uppercase tracking-wider text-[#fcd116] m-0">
               CIT-University Roots
-            </h3>
+            </h2>
             <p className="text-base text-[var(--sea-ink-soft)] leading-relaxed m-0">
               The project was conceived, designed, and constructed by a pioneering engineering research team at **Cebu Institute of Technology - University (CIT-U)**. What started as an academic thesis to modernize the Cebuano commute has grown into an active transit service initiative.
             </p>
 
-            <h3 className="text-xl font-bold uppercase tracking-wider text-[#fcd116] m-0">
+            <h2 className="text-xl font-bold uppercase tracking-wider text-[#fcd116] m-0">
               Transition to Active Service
-            </h3>
+            </h2>
             <p className="text-base text-[var(--sea-ink-soft)] leading-relaxed m-0">
               Recognizing the daily challenges of commuting in Cebu City, our team has dedicated itself to moving this technology from the research lab to the streets. By integrating automatic passenger counting displays and live GPS tracking, we aim to make everyday travel seamless, reliable, and convenient.
             </p>
