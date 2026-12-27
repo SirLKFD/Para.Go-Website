@@ -1,4 +1,4 @@
-import FacebookIcon from './FacebookIcon'
+import { socialProfiles } from '../socialProfiles'
 
 export default function Footer() {
   const sdgs = [
@@ -75,25 +75,40 @@ export default function Footer() {
               Connect
             </h5>
             <div className="flex items-center gap-4">
-              <a 
-                href="https://www.facebook.com/profile.php?id=61579400990238" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text)] hover:!text-[#0c0714] hover:bg-[var(--color-gold)] hover:border-[var(--color-gold)] transition-all"
-                aria-label="Facebook"
-              >
-                <FacebookIcon size={18} />
-              </a>
+              {socialProfiles.map(({ name, href, Icon }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text)] hover:!text-[#0c0714] hover:bg-[var(--color-gold)] hover:border-[var(--color-gold)] transition-all"
+                  aria-label={name}
+                >
+                  <Icon size={18} />
+                </a>
+              ))}
             </div>
           </div>
 
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-[var(--color-border)] pt-8 flex items-center justify-center text-center">
-          <p className="text-[var(--color-muted)] text-[0.75rem]">
-            © 2026 Para.Go — Smart Jeepney Monitoring and Commuter Information System
-          </p>
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-7 text-center sm:text-left">
+          <a href="https://dynasur.top/" className="shrink-0">
+            <img
+              src="/dynasur.webp"
+              alt="Dynasur Solutions Inc."
+              width={560}
+              height={218}
+              loading="lazy"
+              decoding="async"
+              className="w-32 h-auto"
+            />
+          </a>
+          <div className="text-[var(--color-muted)] text-xs leading-relaxed sm:pl-7">
+            <p>© 2026 Para.Go — Smart Jeepney Monitoring and Commuter Information System</p>
+            <p className="mt-1 text-[var(--color-text)]">Para.Go™ is the property and trademark of Dynasur Solutions Inc.</p>
+          </div>
         </div>
 
       </div>

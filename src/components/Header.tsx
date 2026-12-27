@@ -2,6 +2,8 @@ import { Link, useNavigate } from '@tanstack/react-router'
 import { useEffect, useState, useRef } from 'react'
 import { Menu, X, Trophy } from 'lucide-react'
 
+const bannerKey = 'dismissed:mobility-summit-2026'
+
 export default function Header() {
   const navigate = useNavigate()
   const [activeSection, setActiveSection] = useState('')
@@ -29,25 +31,23 @@ export default function Header() {
   ]
 
   useEffect(() => {
-    if (!isBannerVisible) {
+    const banner = bannerRef.current
+    if (!isBannerVisible || !banner) {
       setBannerHeight(0)
       return
     }
 
-    const updateHeight = () => {
-      if (bannerRef.current) {
-        setBannerHeight(bannerRef.current.offsetHeight)
-      }
-    }
-
+    // Font loading can rewrap the announcement without a window resize.
+    const updateHeight = () => setBannerHeight(banner.offsetHeight)
     updateHeight()
-    window.addEventListener('resize', updateHeight)
-    return () => window.removeEventListener('resize', updateHeight)
+    const observer = new ResizeObserver(updateHeight)
+    observer.observe(banner)
+    return () => observer.disconnect()
   }, [isBannerVisible])
 
   useEffect(() => {
     // Check session storage for banner dismissal
-    const bannerDismissed = sessionStorage.getItem('bannerDismissed')
+    const bannerDismissed = sessionStorage.getItem(bannerKey)
     if (bannerDismissed === 'true') {
       setIsBannerVisible(false)
     }
@@ -120,7 +120,7 @@ export default function Header() {
 
   const dismissBanner = () => {
     setIsBannerVisible(false)
-    sessionStorage.setItem('bannerDismissed', 'true')
+    sessionStorage.setItem(bannerKey, 'true')
   }
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -148,12 +148,16 @@ export default function Header() {
       {isBannerVisible && (
         <div 
           ref={bannerRef}
-          className="bg-[var(--color-gold)] !text-[#0c0714] px-4 py-2 text-sm font-semibold flex items-center justify-center relative z-50"
+          className="bg-[var(--color-gold)] !text-[#0c0714] px-12 py-2 text-sm max-[360px]:text-xs font-semibold flex items-center justify-center relative z-50"
         >
-          <div className="flex items-center gap-2">
-            <Trophy size={16} />
-            <span>Open Track Champion — Cebu SolutionsFest 2026 · Organized by CCCI</span>
-          </div>
+          <a
+            href="/#awards"
+            onClick={(e) => handleNavClick(e, 'awards')}
+            className="flex items-center gap-2 text-center text-balance !text-[#0c0714] hover:underline underline-offset-4"
+          >
+            <Trophy size={16} className="shrink-0" aria-hidden="true" />
+            <span>Champion — 2nd Philippine Mobility Summit 2026</span>
+          </a>
           <button 
             onClick={dismissBanner}
             className="absolute right-4 p-1 hover:bg-black/10 rounded"

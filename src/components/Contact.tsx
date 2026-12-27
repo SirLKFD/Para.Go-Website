@@ -1,5 +1,5 @@
 import { createLucideIcon, Mail, MapPin } from 'lucide-react'
-import FacebookIcon from './FacebookIcon'
+import { socialProfiles } from '../socialProfiles'
 
 // Preserve the original paper plane from lucide-react 1.61.0.
 /* @license ISC
@@ -104,20 +104,23 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-full flex items-center justify-center text-[var(--color-gold)] shrink-0">
-                  <FacebookIcon size={20} />
-                </div>
-                <div>
-                  <h4 className="font-sans font-semibold text-[0.75rem] uppercase tracking-[0.12em] text-[var(--color-muted)] mb-1">Social</h4>
-                  <a 
-                    href="https://www.facebook.com/profile.php?id=61579400990238" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-[var(--color-text)] font-medium text-lg hover:text-[var(--color-gold)] transition-colors"
-                  >
-                    Para.Go Facebook Page
-                  </a>
+              <div role="group" aria-labelledby="social-title">
+                <h4 id="social-title" className="ml-16 font-sans font-semibold text-[0.75rem] uppercase tracking-[0.12em] text-[var(--color-muted)] mb-1">Social</h4>
+                <div className="flex flex-col items-start gap-3">
+                  {socialProfiles.map(({ name, href, Icon }) => (
+                    <a
+                      key={name}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-4 text-[var(--color-text)] font-medium text-lg hover:text-[var(--color-gold)] transition-colors"
+                    >
+                      <span aria-hidden="true" className="w-12 h-12 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-full flex items-center justify-center text-[var(--color-gold)] shrink-0">
+                        <Icon size={20} />
+                      </span>
+                      Para.Go {name} Page
+                    </a>
+                  ))}
                 </div>
               </div>
             </div>

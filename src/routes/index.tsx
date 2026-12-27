@@ -85,13 +85,14 @@ function LandingPage() {
     }
   }, [])
 
-  // On a direct link, web fonts can shift the story after the initial anchor scroll.
+  // Web fonts can shift the target after the browser’s initial anchor scroll.
   useEffect(() => {
-    if (window.location.hash !== '#origins') return
-    const story = document.getElementById('origins')
+    const { hash } = window.location
+    if (!['#awards', '#roadmap', '#origins'].includes(hash)) return
+    const section = document.getElementById(hash.slice(1))
     void document.fonts.ready.then(() => {
-      if (window.location.hash === '#origins' && story?.isConnected) {
-        story.scrollIntoView()
+      if (window.location.hash === hash && section?.isConnected) {
+        section.scrollIntoView()
       }
     })
   }, [])

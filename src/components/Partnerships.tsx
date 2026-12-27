@@ -37,10 +37,9 @@ export default function Partnerships() {
               It's built with Cebu.
             </h2>
             <p className="text-[var(--color-muted)] text-[1.0625rem] leading-relaxed max-w-3xl">
-              Para.Go operates under the MAGIC partnership model — Government, Industry, 
-              and Public working together. We're currently in the CCCI SolutionsFest 
-              90-day adoption pipeline and in active conversations with DOST, DTI, 
-              and Cebu City transport agencies.
+              Para.Go’s MAGIC partnership model brings government, industry, and the
+              public together. As we share the summit proposals with local governments,
+              we’re excited to help move Cebu toward people-first mobility.
             </p>
           </div>
         </FadeUp>
@@ -79,8 +78,7 @@ export default function Partnerships() {
         <FadeUp delay={400}>
           <div className="bg-[#0c0714] border-t-4 border-t-[var(--color-gold)] border border-[var(--color-border)] rounded-xl p-8 md:p-12 text-center">
             <h3 className="font-display font-medium text-2xl text-[var(--color-text)] mb-4">
-              We are actively onboarding cooperatives and institutional partners 
-              for our September 2026 commercial rollout.
+              Interested in supporting a possible Para.Go pilot through the Tabang Pangbyahe Project?
             </h3>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
               <a 

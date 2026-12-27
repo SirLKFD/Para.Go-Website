@@ -1,3 +1,5 @@
+import { socialProfiles } from './socialProfiles'
+
 const origin = 'https://parago.top'
 const siteName = 'Para.Go'
 const imagePath = '/og-image.png?v=2'
@@ -51,9 +53,7 @@ export function homeHead() {
               name: siteName,
               url,
               logo: origin + '/logo512.png',
-              sameAs: [
-                'https://www.facebook.com/profile.php?id=61579400990238',
-              ],
+              sameAs: socialProfiles.map(({ href }) => href),
             },
             {
               '@type': 'WebSite',

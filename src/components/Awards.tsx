@@ -1,6 +1,17 @@
 import { Trophy, ChevronRight, GraduationCap, Building2, CheckCircle } from 'lucide-react'
 import FadeUp from './FadeUp'
 
+const summitPhotos = [
+  {
+    src: '/mobility-summit.jpg',
+    alt: 'The Para.Go team on stage with the Last-Mile Disconnects award at the 2nd Philippine Mobility Summit',
+  },
+  {
+    src: '/summit-capitol.jpg',
+    alt: 'Mobility Summit participants holding certificates outside the Cebu Provincial Capitol',
+  },
+]
+
 export default function Awards() {
   const secondaryAwards = [
     {
@@ -24,6 +35,41 @@ export default function Awards() {
     <section id="awards" className="py-24  transition-colors duration-1000">
       <div className="max-w-[1200px] mx-auto px-4 lg:px-6 relative z-10">
         
+        <FadeUp>
+          <div className="flex flex-col items-center text-center mb-10">
+            <Trophy size={48} className="text-[var(--color-gold)] mb-6" />
+            <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-gold)] mb-4 text-balance">
+              <time dateTime="2026-12-07">December 7, 2026</time> · Cebu Provincial Capitol
+            </p>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl leading-tight text-[var(--color-text)] mb-4 text-balance">
+              2nd Philippine Mobility Summit
+              <span className="block mt-2 text-xl sm:text-3xl md:text-4xl lg:text-5xl lg:mt-0">Last-Mile Disconnects Champion</span>
+            </h2>
+            <p className="text-[var(--color-muted)] text-[1.0625rem] leading-relaxed max-w-2xl text-pretty">
+              Our winning proposal, “Last-Mile Transit and Data-Driven Policy-Making for LGU Transit Programs,”
+              shows how local governments can use transit data to improve the last leg of a commute.
+            </p>
+          </div>
+        </FadeUp>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-24">
+          {summitPhotos.map((photo, index) => (
+            <FadeUp key={photo.src} delay={(index + 1) * 150}>
+              <div className="rounded-xl overflow-hidden shadow-lg border border-[var(--color-border)]">
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={1280}
+                  height={855}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto transition-transform duration-500 hover:scale-105"
+                />
+              </div>
+            </FadeUp>
+          ))}
+        </div>
+
         <FadeUp>
           <div className="flex flex-col items-center text-center mb-16">
             <Trophy size={48} className="text-[var(--color-gold)] mb-6" />
@@ -68,9 +114,9 @@ export default function Awards() {
 
           <FadeUp delay={300}>
             <div className="bg-[var(--color-surface)] border border-[var(--color-border)] p-8 rounded-xl">
-              <h3 className="text-[var(--color-text)] font-mono text-sm uppercase tracking-wider mb-2 font-bold">The Next Step</h3>
+              <h3 className="text-[var(--color-text)] font-mono text-sm uppercase tracking-wider mb-2 font-bold">CCCI Adoption Program</h3>
               <p className="text-2xl font-display font-bold text-[var(--color-text)] mb-2">90-Day Pipeline</p>
-              <p className="text-[var(--color-muted)] text-sm leading-relaxed">Accepted into the CCCI adoption program for actual commercial deployment.</p>
+              <p className="text-[var(--color-muted)] text-sm leading-relaxed">CCCI selected Para.Go for its program to help teams bring their projects into service.</p>
             </div>
           </FadeUp>
 

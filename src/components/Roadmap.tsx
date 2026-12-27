@@ -16,21 +16,27 @@ export default function Roadmap() {
     },
     {
       date: 'June 2026',
-      title: 'B2B Operator Partnership Hunt',
-      body: 'Actively onboarding modern jeepney cooperatives across Metro Cebu. Open Track Champion, Cebu SolutionsFest 2026.',
-      status: 'current' // pulsing ring
+      title: 'Cebu SolutionsFest Champion',
+      body: 'Para.Go won the Open Track at Cebu SolutionsFest and began talks with modern jeepney cooperatives across Metro Cebu.',
+      status: 'past'
     },
     {
-      date: 'July 2026',
-      title: 'Funding, Grants & Venture Support',
-      body: 'Securing venture support, startup grants, angel investments, and institutional support to scale operations.',
-      status: 'future' // outlined circle
+      date: 'July – November 2026',
+      title: 'Funding & Pilot Feedback',
+      body: 'Our priorities were to secure funding and use feedback from the pilot to improve the onboard hardware and mobile apps.',
+      status: 'past'
     },
     {
-      date: 'September – December 2026',
-      title: 'Hardware & Software Refinement',
-      body: 'Iterating modules based on feedback, software performance tuning, and pilot testing across additional Metro Cebu corridors.',
-      status: 'future' // outlined circle
+      date: 'December 2026',
+      title: '2nd Philippine Mobility Summit Champion',
+      body: 'We won for “Last-Mile Transit and Data-Driven Policy-Making for LGU Transit Programs.” We’re now presenting the proposals to the local government units (LGUs) they were designed for.',
+      status: 'current'
+    },
+    {
+      date: '2027 & Beyond',
+      title: 'Possible Tabang Pangbyahe Pilot',
+      body: 'With LGU approval and support from the public and private sectors, we could pilot Para.Go through the upcoming Tabang Pangbyahe Project.',
+      status: 'future'
     }
   ]
 
@@ -74,7 +80,7 @@ export default function Roadmap() {
                             )}
                             <span className="font-mono text-sm font-bold">{item.date}</span>
                           </div>
-                          <h4 className="font-display font-semibold text-xl text-[var(--color-text)] mb-3">
+                          <h4 className="font-display font-semibold text-xl text-balance text-[var(--color-text)] mb-3">
                             {item.title}
                           </h4>
                           <p className={`text-sm leading-relaxed ${item.status === 'current' ? 'text-[var(--color-text)]' : 'text-[var(--color-muted)]'}`}>
@@ -101,7 +107,7 @@ export default function Roadmap() {
                               </span>
                             )}
                           </div>
-                          <h4 className="font-display font-semibold text-xl text-[var(--color-text)] mb-3">
+                          <h4 className="font-display font-semibold text-xl text-balance text-[var(--color-text)] mb-3">
                             {item.title}
                           </h4>
                           <p className={`text-sm leading-relaxed ${item.status === 'current' ? 'text-[var(--color-text)]' : 'text-[var(--color-muted)]'}`}>
@@ -124,7 +130,7 @@ export default function Roadmap() {
                             </span>
                           )}
                         </div>
-                        <h4 className="font-display font-semibold text-xl text-[var(--color-text)] mb-3">
+                        <h4 className="font-display font-semibold text-xl text-balance text-[var(--color-text)] mb-3">
                           {item.title}
                         </h4>
                         <p className={`text-sm leading-relaxed ${item.status === 'current' ? 'text-[var(--color-text)]' : 'text-[var(--color-muted)]'}`}>

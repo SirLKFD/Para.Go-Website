@@ -3,6 +3,8 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://parago.top/</loc>
+    <image:image><image:loc>https://parago.top/mobility-summit.jpg</image:loc></image:image>
+    <image:image><image:loc>https://parago.top/summit-capitol.jpg</image:loc></image:image>
     <image:image><image:loc>https://parago.top/cs1.jpg</image:loc></image:image>
     <image:image><image:loc>https://parago.top/cs2.jpg</image:loc></image:image>
     <image:image><image:loc>https://parago.top/cs3.jpg</image:loc></image:image>
